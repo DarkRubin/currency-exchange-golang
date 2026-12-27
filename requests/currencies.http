@@ -1,0 +1,8 @@
+### Get all currencies - 200 OK
+GET localhost:8080/currencies
+
+### Get existing currency by code - 200 OK
+GET localhost:8080/currency/USD
+
+### Get new currency by code - 404 Not Found
+GET localhost:8080/currency/CGF

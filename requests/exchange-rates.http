@@ -1,0 +1,14 @@
+### Get all exchange rates - 200 OK
+GET localhost:8080/exchangeRates
+
+### Get exchange rate by code pair - 200 OK
+GET localhost:8080/exchangeRate/USDEUR
+
+### Get exchange rate without provided code pair - 400 Bad Request
+GET localhost:8080/exchangeRate/
+
+### Get exchange rate by partial code pair - 400 Bad Request
+GET localhost:8080/exchangeRate/GNYLI
+
+### Get new exchange rate by code pair - 404 Not Found
+GET localhost:8080/exchangeRate/GNYLIB

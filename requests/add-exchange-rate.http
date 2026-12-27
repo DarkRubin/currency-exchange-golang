@@ -1,0 +1,63 @@
+### Add new exchange rate - 201 Created
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=EUR&targetCurrencyCode=USD&rate=0.99
+
+### Add exchange rate where base and target currency code is same - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=USD&rate=0.99
+
+### Add negative exchange rate - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=EUR&rate=-0.99
+
+### Add exchange rate without or with empty rate - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=EUR
+
+### Add exchange rate without or with empty baseCurrencyCode - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=&targetCurrencyCode=EUR&rate=0.99
+
+### Add exchange rate without or with empty targetCurrencyCode - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=&rate=0.99
+
+### Add exchange rate without or with empty form body - 400 Bad Request
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+### Add exchange rate where currency with code in base doesn't exist - 404 Not Found
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=BDB&targetCurrencyCode=EUR&rate=0.99
+
+### Add exchange rate where currency with code in target doesn't exist - 404 Not Found
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=BDB&rate=0.99
+
+### Add exchange rate where currencies with codes in base and target don't exist - 404 Not Found
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=BDB&targetCurrencyCode=CQK&rate=0.99
+
+### Add exchange rate for code pair with existing rate - 409 Conflict
+POST localhost:8080/exchangeRates
+Content-Type: application/x-www-form-urlencoded
+
+baseCurrencyCode=USD&targetCurrencyCode=EUR&rate=0.99

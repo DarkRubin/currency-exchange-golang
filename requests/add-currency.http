@@ -1,0 +1,33 @@
+### Add new currency - 201 Created
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded
+
+code=JPY&name=Japanese Yen&sign=JP¥
+
+### Add currency with existing code - 409 Conflict
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded
+
+code=AUD&name=Australian dollar&sign=A$
+
+### Add currency without or with empty code - 400 Bad Request
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded
+
+code=&name=Australian dollar&sign=A$
+
+### Add currency without or with empty name - 400 Bad Request
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded
+
+code=AUD&name=&sign=A$
+
+### Add currency without or with empty sign - 400 Bad Request
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded
+
+code=AUD&name=Australian dollar
+
+### Add currency without or with empty form body - 400 Bad Request
+POST localhost:8080/currencies
+Content-Type: application/x-www-form-urlencoded

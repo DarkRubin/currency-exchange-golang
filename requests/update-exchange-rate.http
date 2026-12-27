@@ -1,0 +1,23 @@
+### Update exchange rate for code pair - 200 Success
+PATCH localhost:8080/exchangeRate/USDEUR
+Content-Type: application/x-www-form-urlencoded
+
+rate=0.81
+
+### Update exchange rate for code pair with empty form body - 400 Bad Request
+PATCH localhost:8080/exchangeRate/USDEUR
+Content-Type: application/x-www-form-urlencoded
+
+rate=
+
+### Update exchange rate to negative for code pair - 400 Bad Request
+PATCH localhost:8080/exchangeRate/USDEUR
+Content-Type: application/x-www-form-urlencoded
+
+rate=-32
+
+### Update exchange rate for code pair that don't exists - 404 Not Found
+PATCH localhost:8080/exchangeRate/USDRDB
+Content-Type: application/x-www-form-urlencoded
+
+rate=0.97

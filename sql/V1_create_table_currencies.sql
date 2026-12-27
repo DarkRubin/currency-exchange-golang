@@ -1,0 +1,6 @@
+CREATE TABLE currencies (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    code VARCHAR(3) NOT NULL UNIQUE,
+    full_name VARCHAR,
+    sign VARCHAR
+)

@@ -1,0 +1,23 @@
+### Calculate converted amount - 200 Success
+GET localhost:8080/exchange?from=USD&to=EUR&amount=0.100
+
+### Calculate converted negative amount - 200 Success
+GET localhost:8080/exchange?from=USD&to=EUR&amount=-10
+
+### Calculate amount without from code - 400 Bad Request
+GET localhost:8080/exchange?to=EUR&amount=10
+
+### Calculate amount without to code  - 400 Bad Request
+GET localhost:8080/exchange?from=USD&amount=10
+
+### Calculate without amount parameter - 400 Bad Request
+GET localhost:8080/exchange?from=USD&to=EUR
+
+### Calculate converted amount without couple parameters - 400 Bad Request
+GET localhost:8080/exchange?from=USD
+
+### Calculate amount when base and target currency are same - 400 Bad Request
+GET localhost:8080/exchange?from=USD&to=USD&amount=10
+
+### Calculate converted amount for rate that doesn't exist  - 404 Not found
+GET localhost:8080/exchange?from=USD&to=NER&amount=10
